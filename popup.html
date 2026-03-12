@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 400px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: #333;
+    }
+    .token-info {
+      background: #f5f5f5;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .token-info .label {
+      color: #666;
+      margin-right: 8px;
+    }
+    .token-info .value {
+      color: #333;
+      font-weight: 500;
+    }
+    .settings {
+      margin-bottom: 16px;
+    }
+    .setting-item {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: #666;
+      font-size: 12px;
+    }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #4CAF50;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .btn-primary:hover {
+      background: #45a049;
+    }
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #f5f5f5;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+    .results {
+      margin-top: 16px;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 8px;
+      background: #fafafa;
+    }
+    .result-item {
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      background: white;
+      border-radius: 3px;
+      font-size: 12px;
+      font-family: monospace;
+      word-break: break-all;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #e3f2fd;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1976d2;
+    }
+    .stat-label {
+      color: #666;
+      margin-top: 2px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .action-buttons .btn {
+      flex: 1;
+    }
+    .save-to-db {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 0;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .btn-save {
+      margin-top: 8px;
+      padding: 7px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-save:hover { background: #c8e6c9; }
+    .save-hint {
+      font-size: 11px;
+      color: #4CAF50;
+      margin-top: 4px;
+    }
+    .hidden {
+      display: none;
+    }
+    .file-upload {
+      margin-bottom: 12px;
+    }
+    .file-upload input[type="file"] {
+      display: none;
+    }
+    .file-upload-label {
+      display: block;
+      padding: 8px 12px;
+      background: #f5f5f5;
+      border: 1px dashed #ddd;
+      border-radius: 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      color: #666;
+    }
+    .file-upload-label:hover {
+      background: #e0e0e0;
+    }
+    .file-name {
+      font-size: 11px;
+      color: #4CAF50;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>Token Holder Exporter</h3>
+    <div class="token-info">
+      <span class="label">链:</span>
+      <span class="value" id="chain">-</span>
+      <br>
+      <span class="label">代币:</span>
+      <span class="value" id="token">-</span>
+    </div>
+  </div>
+
+  <div class="settings">
+    <div class="setting-item">
+      <label>Moralis API Key (BSC)</label>
+      <input type="password" id="moralisKey" placeholder="输入Moralis API Key">
+    </div>
+    <div class="setting-item">
+      <label>Helius API Key (Solana)</label>
+      <input type="password" id="heliusKey" placeholder="输入Helius API Key">
+    </div>
+    <div class="setting-item file-upload">
+      <label>已知地址数据库 (wallet.json)</label>
+      <label for="walletFile" class="file-upload-label">
+        📁 点击上传 wallet.json
+      </label>
+      <input type="file" id="walletFile" accept=".json">
+      <div class="file-name" id="fileName"></div>
+    </div>
+    <div class="setting-item">
+      <label>导出数量</label>
+      <input type="number" id="exportLimit" placeholder="默认50" min="1" max="1000" value="50">
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="fetchBtn">获取持仓地址</button>
+
+  <div id="status" class="status hidden"></div>
+
+  <div id="resultsContainer" class="hidden">
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="totalCount">0</div>
+        <div class="stat-label">总数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="skippedCount">0</div>
+        <div class="stat-label">已知</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="newCount">0</div>
+        <div class="stat-label">新增</div>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <button class="btn btn-secondary" id="copyBtn">📋 复制全部</button>
+      <button class="btn btn-secondary" id="downloadBtn">💾 下载</button>
+    </div>
+    <div class="save-to-db">
+      <label class="checkbox-label">
+        <input type="checkbox" id="autoSaveCheck">
+        <span>导出后自动加入数据库（下次过滤）</span>
+      </label>
+      <button class="btn btn-save hidden" id="saveToDbBtn">✅ 加入数据库</button>
+      <div class="save-hint hidden" id="saveHint"></div>
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
